@@ -1,0 +1,20 @@
+{
+  "name": "anvil-task-builder",
+  "interface": {
+    "displayName": "Anvil Task Builder"
+  },
+  "plugins": [
+    {
+      "name": "anvil-task-builder",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

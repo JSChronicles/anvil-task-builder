@@ -1,0 +1,20 @@
+{
+  "name": "anvil-task-builder",
+  "version": "0.1.0",
+  "description": "Agent skill for developing and maintaining Anvil tasks, providers, workflows, and extensions across the Python and Rust engines.",
+  "author": {
+    "name": "JSChronicles"
+  },
+  "repository": "https://github.com/JSChronicles/anvil-task-builder",
+  "license": "MIT",
+  "keywords": [
+    "anvil",
+    "agent-skills",
+    "task-development",
+    "providers",
+    "python",
+    "rust",
+    "automation",
+    "sarif"
+  ]
+}

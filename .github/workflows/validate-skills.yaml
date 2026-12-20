@@ -1,0 +1,57 @@
+name: Validate skills
+
+on:
+  pull_request:
+    paths:
+      - ".agents/plugins/marketplace.json"
+      - ".claude-plugin/**"
+      - ".github/workflows/**"
+      - "plugin.json"
+      - "semantic-release.toml"
+      - "scripts/**"
+      - "skills/**"
+      - "tests/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".agents/plugins/marketplace.json"
+      - ".claude-plugin/**"
+      - ".github/workflows/**"
+      - "plugin.json"
+      - "semantic-release.toml"
+      - "scripts/**"
+      - "skills/**"
+      - "tests/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-skills-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate skills and plugin metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: "0.13.7"
+          python-version: "3.14"
+          enable-cache: false
+
+      - name: Test skill validator
+        run: uv run --with PyYAML==6.0.3 python -B -m unittest discover --start-directory tests --verbose
+
+      - name: Validate skills
+        run: uv run scripts/validate_skills.py

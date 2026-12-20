@@ -1,0 +1,14 @@
+{
+  "name": "anvil-task-builder",
+  "owner": {
+    "name": "JSChronicles"
+  },
+  "plugins": [
+    {
+      "name": "anvil-task-builder",
+      "source": "./",
+      "description": "Agent skill for developing and maintaining Anvil tasks, providers, workflows, and extensions across the Python and Rust engines.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -7,6 +7,21 @@ and Rust engines.
 <!-- PROJECT SHIELDS -->
 [![Skills][skills-badge]][skills-url]
 
+
+<!-- PROJECT LOGO -->
+<br />
+<div align="center">
+  <img src="images/logo.png" alt="Logo" width="80" height="80">
+
+  <p align="center">
+    <a href="https://github.com/JSChronicles/anvil-task-builder"><strong>Explore the docs »</strong></a>
+    <br />
+    <a href="https://github.com/JSChronicles/anvil-task-builder/issues/new?labels=Bug%2CNeeds+Triage&projects=&template=bug.yaml&title=%5BBUG%5D+%3Ctitle%3E">Report Bug</a>
+    ·
+    <a href="https://github.com/JSChronicles/anvil-task-builder/issues/new?labels=enhancement%2Cfeature+request&projects=&template=feature.yaml&title=%5BFEATURE%5D%3A+">Request Feature</a>
+  </p>
+</div>
+
 ## Included skill
 
 - [anvil-task-builder](skills/anvil-task-builder/SKILL.md)
@@ -15,7 +30,7 @@ The skill covers task registration, provider lifecycle and scope, dry-run
 behavior, result and action contracts, native Rust dispatch, executable task
 plugins, YAML validation, and SARIF-compatible detection tasks.
 
-Install [Coding Best Practices](https://github.com/JSChronicles/coding-best-practices)
+Install [Anvil task builder](https://github.com/JSChronicles/anvil-task-builder)
 alongside Anvil Task Builder for general language and infrastructure guidance.
 
 ## Codex CLI and ChatGPT desktop app

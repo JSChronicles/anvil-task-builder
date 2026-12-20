@@ -1,9 +1,9 @@
 ---
 name: anvil-task-builder
-description: Builds and maintains Anvil tasks, providers, workflows, schemas, provider plugins and templates, and SARIF-compatible detect_ tasks across the Python and Rust engines. Use for stock and extension tasks, task scope, provider discovery or sessions, dry-run and results, native dispatch, executable task plugins, engine parity, and Anvil CLI, YAML, folder component or runner changes.
+description: Builds and maintains Anvil tasks, providers, workflows, schemas, provider plugins and templates, and SARIF-compatible detect_ tasks across the Python and Rust engines. Use for external Rust providers, stock and extension tasks, task scope, provider discovery or sessions, dry-run and results, native dispatch, executable task plugins, engine parity, and Anvil CLI, YAML, folder component or runner changes.
 metadata:
   author: JSChronicles
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Anvil Task Builder
@@ -18,7 +18,10 @@ validate through Anvil's discovery paths.
    in `rust/crates/engine/src/providers/<provider>/` for a new built-in task on
    a native provider. Use a Python module for Python SDK or extension needs.
    Preserve existing Python counterparts when migrating.
-2. For independently compiled Rust tasks, use the folder component layout
+2. For a Rust provider outside the Anvil repository, follow the
+   [external Rust provider guide](references/external-rust-providers.md)
+   for authentication, discovery, tasks, testing and deployment.
+   For independently compiled Rust tasks, use the folder component layout
    in [CLI architecture](references/cli-architecture.md). Read that guide for
    command changes, discovery, validation, packaging and engine selection.
    Python plugins use package entry points. Separately registered executables

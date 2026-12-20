@@ -8,7 +8,7 @@
       "name": "anvil-task-builder",
       "source": "./",
       "description": "Agent skill for developing and maintaining Anvil tasks, providers, workflows, and extensions across the Python and Rust engines.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

@@ -3,7 +3,7 @@ name: anvil-task-builder
 description: Builds and maintains Anvil tasks, providers, report processors, workflows, schemas, provider plugins and templates, and SARIF-compatible detect_ tasks across the Python and Rust engines. Use for creating and optimizing Anvil HTML, JSON, CSV and SARIF reports, reducing report memory and CPU use, external Rust providers, stock and extension tasks, task scope, provider discovery or sessions, dry-run and results, native dispatch, executable task plugins, engine parity, and Anvil CLI, YAML, folder component or runner changes.
 metadata:
   author: JSChronicles
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Anvil Task Builder
@@ -28,7 +28,7 @@ scheduler just to add a component.
 | Ship a built-in Rust handler or port a stock task | Follow [native dispatch](references/rust-runtime.md#native-tasks) for scope, registration, rebuild and parity checks. Preserve Python counterparts. |
 | Supply a separately registered task executable | Follow the [engine plugin protocol](references/rust-runtime.md). |
 | Add a provider | Start with [modes and ownership](references/provider-runtime-lifecycle.md). Use the [external Rust walkthrough](references/external-rust-providers.md), [built-in Rust guide](references/rust-runtime.md) or [Python package contract](references/runtime-contract.md) as applicable. |
-| Generate a report after a run or from saved results | Follow [processors](references/processors.md) for Python and Rust contexts, output ownership and testing. Read [efficient reports](references/efficient-reports.md) for rendering, streaming, sidecars and benchmarks. |
+| Generate a report after a run or from saved results | Follow [processors](references/processors.md) for Python and Rust contexts, output ownership and testing. Read [efficient reports](references/efficient-reports.md) for rendering, [streaming CSV to disk](references/efficient-reports.md#stream-csv-to-disk), sidecars and benchmarks. |
 | Configure an existing workflow or change the CLI | Use [YAML and validation](references/yaml-and-validation.md) or [CLI architecture](references/cli-architecture.md). |
 
 ## Choose execution and verify

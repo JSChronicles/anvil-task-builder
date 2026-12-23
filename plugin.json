@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "anvil-task-builder",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Agent skill for developing and maintaining Anvil tasks, providers, report processors, workflows, and extensions across the Python and Rust engines.",
   "author": {
     "name": "JSChronicles"

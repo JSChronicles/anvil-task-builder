@@ -55,6 +55,90 @@ sidecars and output buffers before claiming bounded memory. Preserve the
 report's naming and collision rules. On write failure, report the error and
 clean up only incomplete files created by this invocation.
 
+## Stream CSV to disk
+
+When the processor owns the file, write the header once and send each projected
+row to a buffered file writer as it becomes available. If HTML and CSV share
+findings, feed both from the same projection when their ordering permits.
+Avoid collecting all rows or retaining the encoded CSV in memory. For Rust
+folder processors, keep the CLI output contract described above.
+
+- **Rust**. Pass the open file to `csv::WriterBuilder::from_writer` via the
+  configured builder. The CSV writer already buffers writes. Set the required
+  line terminator and choose either explicit or automatic headers. Use
+  `write_record` or `serialize` per row and propagate the final `flush()` error.
+  A writer backed by `Vec<u8>` still holds the complete CSV.
+- **Python**. Open a buffered text file with the required encoding and
+  `newline=""`. Use `csv.writer` or `csv.DictWriter` with the expected dialect
+  and call `writerow` per row. Close the file through its context manager.
+  Avoid building a whole-file string with `StringIO` or joining rows.
+
+Let the writer batch writes. Avoid flushing every row. When incomplete reports
+must stay hidden, create a unique temporary file in the destination directory.
+Flush and close it before publishing with a same-filesystem rename that honors
+the existing collision policy. Use no-clobber publication where required.
+On failure, clean up the temporary file and leave prior reports intact.
+
+Test empty, single-row and large exports. Compare parsed records and check
+header order, quoting, encoding and line endings against the expected format.
+Simulate a write or flush failure and verify cleanup. Scale row count with
+fixed-size generated rows to check that CSV buffering stays bounded. Measure
+whole-report peak memory separately because other outputs may retain data.
+
+### Matching Python and Rust examples
+
+These helpers write a three-column findings export. Keep the real report's
+schema when adapting them. Pass a lazy row iterator and an open file owned by
+the caller. The caller closes the file before publishing it. An empty iterator
+still produces a header. Keep account IDs as strings to preserve leading zeros.
+
+**Python** — open the file with `encoding="utf-8", newline=""`.
+
+```python
+import csv
+from collections.abc import Iterable
+from typing import TextIO
+
+
+def write_findings(output: TextIO, rows: Iterable[tuple[str, str, str]]) -> None:
+    """Write one header and consume findings once."""
+    writer = csv.writer(output, lineterminator="\r\n")
+    writer.writerow(("account_id", "region", "name"))
+    for row in rows:
+        writer.writerow(row)
+    output.flush()
+```
+
+**Rust** — pass a mutable file handle and use the `csv` crate. This helper
+belongs in a writer-based processor where the implementation owns the file.
+
+```rust
+use std::io::Write;
+
+fn write_findings<'row>(
+    output: &mut impl Write,
+    rows: impl IntoIterator<Item = [&'row str; 3]>,
+) -> csv::Result<()> {
+    let mut writer = csv::WriterBuilder::new()
+        .terminator(csv::Terminator::CRLF)
+        .from_writer(output);
+    writer.write_record(["account_id", "region", "name"])?;
+    for row in rows {
+        writer.write_record(row)?;
+    }
+    writer.flush()?;
+    Ok(())
+}
+```
+
+For example, both helpers encode the fields `001234567890`, `us-east-1` and
+`Payments, "prod"` as the following UTF-8 CSV with CRLF line endings.
+
+```csv
+account_id,region,name
+001234567890,us-east-1,"Payments, ""prod"""
+```
+
 ## Keep the viewer safe and portable
 
 Reuse the existing viewer across engines where their schemas match. For native

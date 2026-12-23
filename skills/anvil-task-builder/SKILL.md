@@ -1,47 +1,52 @@
 ---
 name: anvil-task-builder
-description: Builds and maintains Anvil tasks, providers, workflows, schemas, provider plugins and templates, and SARIF-compatible detect_ tasks across the Python and Rust engines. Use for external Rust providers, stock and extension tasks, task scope, provider discovery or sessions, dry-run and results, native dispatch, executable task plugins, engine parity, and Anvil CLI, YAML, folder component or runner changes.
+description: Builds and maintains Anvil tasks, providers, report processors, workflows, schemas, provider plugins and templates, and SARIF-compatible detect_ tasks across the Python and Rust engines. Use for creating and optimizing Anvil HTML, JSON, CSV and SARIF reports, reducing report memory and CPU use, external Rust providers, stock and extension tasks, task scope, provider discovery or sessions, dry-run and results, native dispatch, executable task plugins, engine parity, and Anvil CLI, YAML, folder component or runner changes.
 metadata:
   author: JSChronicles
-  version: "0.1.2"
+  version: "0.3.0"
 ---
 
 # Anvil Task Builder
 
-Use this skill to create Anvil tasks and providers that satisfy their runtime
-contracts, keep resource ownership bounded, behave safely in dry-run mode, and
-validate through Anvil's discovery paths.
+## Choose a component
 
-## Workflow
+Start with the requested outcome. Collect data or change resources in a task,
+resolve targets and authentication in a provider, and transform saved results
+in a processor. For a YAML-only request, check the catalog before adding code.
 
-1. Choose the implementation path before writing code. Prefer a native handler
-   in `rust/crates/engine/src/providers/<provider>/` for a new built-in task on
-   a native provider. Use a Python module for Python SDK or extension needs.
-   Preserve existing Python counterparts when migrating.
-2. For a Rust provider outside the Anvil repository, follow the
-   [external Rust provider guide](references/external-rust-providers.md)
-   for authentication, discovery, tasks, testing and deployment.
-   For independently compiled Rust tasks, use the folder component layout
-   in [CLI architecture](references/cli-architecture.md). Read that guide for
-   command changes, discovery, validation, packaging and engine selection.
-   Python plugins use package entry points. Separately registered executables
-   use the engine task protocol.
-3. Choose scope from the provider's resource ownership boundary. Preserve the
-   task name, metadata, dependency inputs, dry-run behavior, actions, and returned
-   data when implementing an existing task for another runtime.
-4. Follow [the Python contract](references/runtime-contract.md) for Python
-   modules and [the Rust guide](references/rust-runtime.md) for native tasks,
-   executable plugins, and Rust dispatch or provider changes.
-5. Add or update a YAML example when it helps explain scope, metadata, or
-   dependencies. Keep the same YAML contract for equivalent implementations.
-6. Validate through the applicable discovery and execution paths. Use
-   `uv run anvil validate --tasks` for Python task discovery and the Rust
-   guide's CLI and parity checks for Rust execution.
+Honor an explicit language or deployment requirement. Otherwise inspect the
+existing component, nearby files, build setup and available runtime. Keep edits
+in the existing implementation. For a new component, follow the project's
+pattern. Ask one focused question only if the choice changes what can ship,
+such as whether the destination can run Python. Avoid asking users to pick a
+scheduler just to add a component.
 
-For provider work, first read `references/provider-runtime-lifecycle.md`. Define
-at least one required provider mode, choose its execution boundary, and specify
-`include` and `exclude` behavior for each mode. Validate the provider contract
-and provider-specific tests in addition to normal task validation.
+| Request | Implementation and guide |
+| --- | --- |
+| Add a custom regional Rust task to an existing provider | Use a [discovered Rust file](references/cli-architecture.md#independently-compiled-rust-components) with `run(&Invocation)`. |
+| Add a Python task or use a Python SDK session | Use a [Python module](references/runtime-contract.md) with keyword-only `run`. Package external tasks through the provider's entry-point group. |
+| Ship a built-in Rust handler or port a stock task | Follow [native dispatch](references/rust-runtime.md#native-tasks) for scope, registration, rebuild and parity checks. Preserve Python counterparts. |
+| Supply a separately registered task executable | Follow the [engine plugin protocol](references/rust-runtime.md). |
+| Add a provider | Start with [modes and ownership](references/provider-runtime-lifecycle.md). Use the [external Rust walkthrough](references/external-rust-providers.md), [built-in Rust guide](references/rust-runtime.md) or [Python package contract](references/runtime-contract.md) as applicable. |
+| Generate a report after a run or from saved results | Follow [processors](references/processors.md) for Python and Rust contexts, output ownership and testing. Read [efficient reports](references/efficient-reports.md) for rendering, streaming, sidecars and benchmarks. |
+| Configure an existing workflow or change the CLI | Use [YAML and validation](references/yaml-and-validation.md) or [CLI architecture](references/cli-architecture.md). |
+
+## Choose execution and verify
+
+1. Treat `--engine` as a scheduler choice. Rust scheduling can use Python
+   workers, and the Python runner can invoke Rust folder components through
+   the bridge. Keep the requested engine. For a Python-free deployment verify
+   the provider, authentication mode, tasks and reports without Python.
+2. For tasks choose [scope](references/task-scopes.md) by resource ownership
+   before coding. For providers define at least one mode and the behavior of
+   `include` and `exclude`. Preserve names, metadata, dependencies, actions,
+   dry-run behavior and result shapes across equivalent implementations.
+3. Validate the selected component through the intended CLI. Test offline with
+   fixtures first. For parity, compare both engines on the same inputs and
+   inspect task and provider provenance. A successful listing alone proves
+   discovery. Never replay a failed mutation on another engine automatically.
+4. Report the component path, how it is discovered, any build or deployment
+   step, a minimal invocation and what was actually tested.
 
 ## Shared Rules
 
@@ -81,7 +86,7 @@ and provider-specific tests in addition to normal task validation.
 - Give provider sessions and clients a clear owner and bounded lifetime. Make
   explicit cleanup idempotent when the runtime owns resources that require it.
 
-## Python Rules
+## Python Task Rules
 
 - Universal stock tasks live under `src/anvil/providers/tasks/<task_name>.py`.
   Provider-specific stock tasks live under

@@ -26,12 +26,19 @@ and Rust engines.
 
 - [anvil-task-builder](skills/anvil-task-builder/SKILL.md)
 
-The skill covers task registration, provider lifecycle and scope, dry-run
-behavior, result and action contracts, native Rust dispatch, executable task
-plugins, YAML validation, and SARIF-compatible detection tasks.
+Describe the outcome in your own words. The same skill handles Python, Rust
+and mixed workflows. Mention a language or engine when you have a constraint.
 
-Install [Anvil task builder](https://github.com/JSChronicles/anvil-task-builder)
-alongside Anvil Task Builder for general language and infrastructure guidance.
+| Try asking | What the skill checks |
+| --- | --- |
+| “Add a Rust task that shows the region.” | Folder discovery, regional scope and validation |
+| “Add a report from yesterday’s run.” | [Processor context](skills/anvil-task-builder/references/processors.md) and saved results |
+| “Build an efficient HTML dashboard or reduce report memory.” | [Efficient Python and Rust reports](skills/anvil-task-builder/references/efficient-reports.md) |
+| “Can this run without Python?” | Provider authentication, task implementations and processors |
+
+For language and infrastructure guidance, install
+[Coding Best Practices](https://github.com/JSChronicles/coding-best-practices)
+alongside Anvil Task Builder.
 
 ## Codex CLI and ChatGPT desktop app
 

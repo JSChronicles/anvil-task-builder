@@ -45,10 +45,26 @@ selected with `ANVIL_DEV_ROOT`.
 | Stateless provider adapter | `providers/<provider>/provider.rs` |
 | Processor | `processors/<name>.rs` |
 
-A task exports `pub fn run(call: &Invocation) -> TaskResult` using
-`anvil_task_contract`. Match the filename to the YAML name, avoid collisions
+For a regional task such as `providers/aws/tasks/show_region.rs`, use the
+contract supplied by the CLI.
+
+```rust
+use anvil_task_contract::{Invocation, TaskResult};
+use serde_json::json;
+
+pub fn run(call: &Invocation) -> TaskResult {
+    TaskResult::success(call, json!({"region": call.region}))
+}
+```
+
+Use `- name: show_region` in the target's task list. No per-task registry edit
+or CLI rebuild is needed for a new source file on a compatible CLI. For work
+owned by an account or configured target, choose an implementation supporting
+that scope before writing code. A regional mutation could repeat per region.
+
+Match the filename to the YAML name, avoid collisions
 and prefix private helpers with an underscore. The CLI lists filenames and
-compiles selected sources during validation or execution. Keep stdout for
+compiles selected sources during validation or execution. Use `anvil_task_contract::log` for diagnostics. Keep stdout for
 protocol messages. Python SDK sessions stay in Python.
 
 Exercise `anvil list --tasks` and `anvil validate --tasks <name>` with the built

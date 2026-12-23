@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v0.3.0 (2026-12-23)
+
+### Documentation
+
+- **skills**: Demonstrate streaming CSV reports in Python and Rust
+  ([`961b4dd`](https://github.com/JSChronicles/anvil-task-builder/commit/961b4dd94d28b41cbc7cb5d41ffc6a8daef3c308))
+
+### Features
+
+- **skills**: Guide efficient Python and Rust report development
+  ([`d154d46`](https://github.com/JSChronicles/anvil-task-builder/commit/d154d46dcfdaa91d56b4c4e09955af3de265491b))
+
+
 ## v0.2.0 (2026-12-20)
 
 ### Features

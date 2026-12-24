@@ -7,7 +7,7 @@
     "name": "JSChronicles"
   },
   "repository": "https://github.com/JSChronicles/anvil-task-builder",
-  "license": "MIT",
+  "license": "(MIT OR Apache-2.0)",
   "keywords": [
     "anvil",
     "agent-skills",

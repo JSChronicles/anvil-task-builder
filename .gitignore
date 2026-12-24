@@ -1,2 +1,7 @@
 __pycache__/
 *.py[cod]
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
